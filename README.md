@@ -1,7 +1,6 @@
-# parkonomics - A Campus Parking Equity Analyzer
+# Parkonomics - A Campus Parking Equity Analyzer
+**AI for Social Good | Fall 2026**
 Exploring the hidden economics of campus parking through AI.
-
-AI for Social Good | Fall 2026
 
 **Team Members:** Anh Tran, Elvis Plecq, Oleg Harte, Faith Wong, Satvik Banakar
 
