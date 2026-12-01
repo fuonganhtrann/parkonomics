@@ -217,18 +217,33 @@ The system does not purchase permits, reserve parking spaces, or make decisions 
 
 ### System Overview
 
-```mermaid
-flowchart TD
-    A[Student pastes MySJSU schedule] --> B[Gemini extracts individual meetings]
-    B --> C[Python validates meetings]
-    C --> D{Schedule valid?}
-    D -->|No| E[Human review]
-    D -->|Yes| F[Combine daily class times]
-    F --> G[Calculate parking costs]
-    G --> H[Compare parking strategies]
-    H --> I[Gemini generates recommendation]
-    I --> J[Student reviews parking plan]
-```
+**01. Student Input**  
+↓ Paste MySJSU class schedule
+
+**02. AI Data Extraction (Lab 2)**  
+↓ Extract individual class meetings, days, times, and locations
+
+**03. Python Validation**  
+↓ Exclude online and waitlisted meetings  
+↓ Check missing information and scheduling conflicts  
+↓ Request human review if necessary
+
+**04. Parking Schedule**  
+↓ Combine in-person class meetings  
+↓ Calculate daily parking hours and walking buffers
+
+**05. Parking Cost Comparison**  
+↓ Compare eligible parking options  
+↓ Calculate semester costs and savings  
+↓ Select the most affordable strategy
+
+**06. AI Text Generation (Lab 1)**  
+↓ Generate a simple, personalized parking recommendation
+
+**07. Student Review**  
+✓ Review the parking schedule  
+✓ Confirm prices and restrictions  
+✓ Make the final parking decision
 
 ### What Happens Through the API?
 
@@ -286,7 +301,7 @@ We compared the extracted class meetings and daily parking windows with the orig
 
 The full semester permit was the least expensive option among the strategies evaluated with the demonstration settings.
 
-Although Tuesday's short visit could qualify for ParkSJ's free parking period under normal rates, the full semester permit was still cheaper when considering the entire weekly schedule.
+Although Tuesday's short visit could qualify for ParkSJ's free parking period at normal rates, the full semester permit was still cheaper when you consider the entire weekly schedule.
 
 These estimates exclude special-event prices and additional transaction fees.
 
@@ -308,7 +323,7 @@ These estimates exclude special-event prices and additional transaction fees.
 
 [Insert screenshot of the final testing summary]
 
-## 🧪 Edge Case Test
+## Edge Case Test
 
 We used AI to challenge our own system rather than assuming it would work correctly for every class schedule.
 
@@ -424,7 +439,7 @@ For this reason, we added a separate review of the extracted meetings and daily 
 
 Our final demonstration correctly processed a complex schedule containing recurring, hybrid, online, and waitlisted classes. However, our limited test results do not establish that the system will work correctly for every possible student schedule.
 
-## ⚖️ Oversight and Tradeoff
+## Oversight and Tradeoff
 
 ### Main Ethical Risk
 
@@ -432,7 +447,7 @@ The biggest ethical risk in our project is giving students incorrect parking rec
 
 For example, if Gemini misses an afternoon class, the system might recommend short-term parking even though the student needs to remain on campus for several hours.
 
-If a waitlisted class is incorrectly included, the student might purchase a more expensive permit than necessary.
+If the system incorrectly includes a waitlisted class, the student might purchase a more expensive permit than necessary.
 
 These mistakes could have a greater financial impact on students with limited budgets or students who depend on their cars to attend classes.
 
@@ -480,8 +495,6 @@ We also review our notebook outputs and screenshots before publishing them to Gi
 
 A traditional spreadsheet would be easier to control and would not require an AI service. However, it would require students to manually enter and organize their information.
 
-Our approach combines the flexibility of AI with the consistency of traditional programming.
-
 ### Current Limitations
 
 Parkonomics is a classroom prototype, not a complete parking service.
@@ -517,7 +530,7 @@ If we continue developing Parkonomics, we would like to add:
 
 We would also like to test the system using a larger variety of fictional schedules before making it available for real student use.
 
-## 🛠️ Built With
+## Built With
 
 | Technology | Purpose |
 |---|---|
@@ -529,7 +542,7 @@ We would also like to test the system using a larger variety of fictional schedu
 | JSON | Structured data exchange |
 | GitHub | Project documentation and sharing |
 
-## 🚀 How to Run Parkonomics
+## How to Run Parkonomics
 
 1. Download [Parkonomics_AI.ipynb](Parkonomics_AI.ipynb).
 2. Open the notebook in [Google Colab](https://colab.research.google.com/).
@@ -560,7 +573,7 @@ Do not run the entire notebook before submitting a schedule through the input bo
 
 Never share your API key or paste it directly into the notebook.
 
-## 📂 Repository Contents
+## Repository Contents
 
 | File | Description |
 |---|---|
@@ -569,7 +582,7 @@ Never share your API key or paste it directly into the notebook.
 | Presentation.pdf | Final project presentation |
 | screenshots/ | Prototype demonstrations and testing evidence |
 
-## 📚 References
+## References
 
 ### Course Materials
 
@@ -594,7 +607,7 @@ ChatGPT was used to help us brainstorm the project, adapt code from Labs 1 and 2
 
 Google Gemini is used within the prototype to extract class meetings, generate parking recommendations, suggest edge cases, and create test schedules.
 
-We reviewed the generated code and outputs, tested Python's validation logic independently, compared extracted schedules with the original inputs, and checked the calculated parking recommendations.
+We reviewed the generated code and outputs, tested Python's validation logic, compared extracted schedules with the original inputs, and checked the calculated parking recommendations.
 
 Throughout the project, we made decisions about which tasks should be handled by AI and which should be handled through traditional programming.
 
