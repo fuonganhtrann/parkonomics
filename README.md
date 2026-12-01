@@ -35,8 +35,7 @@ AI isn't necessary to calculate parking costs, but it makes the system easier to
 
 ### Sustainable Development Goals
 
-Parkonomics supports two United Nations Sustainable Development Goals:
-
+**Parkonomics supports two United Nations Sustainable Development Goals:**
 - **SDG 10: Reduced Inequalities:** Helping students with different financial circumstances access parking information and identify more affordable options.
 - **SDG 11: Sustainable Cities and Communities:** Helping students make better use of existing campus and city parking resources.
 
@@ -113,8 +112,7 @@ The student copies their class schedule from MySJSU and pastes it into the text 
 
 Students do not need to organize the schedule manually or edit the Python code.
 
-They can also adjust settings such as:
-
+**They can also adjust settings such as:**
 - Semester length
 - Parking budget
 - Walking time
@@ -136,8 +134,7 @@ Instead of asking Gemini to calculate the first and last class times for each da
 
 Python checks the extracted meetings before calculating parking costs.
 
-It excludes online and waitlisted meetings, then checks the remaining meetings for:
-
+**It excludes online and waitlisted meetings, then checks the remaining meetings for:**
 - Missing or invalid class times
 - Overlapping classes
 - Unclear attendance requirements
@@ -333,8 +330,7 @@ We asked Gemini to suggest fictional schedules that might cause incorrect extrac
 
 Our prompt asked Gemini to review the parking tool, suggest three difficult schedules, provide the exact inputs, and explain the possible harm.
 
-Gemini identified several risks, including:
-
+**Gemini identified several risks, including:**
 - Hybrid classes with invalid or unclear meeting times
 - Waitlisted classes with multiple meeting patterns
 - Hybrid classes with unclear campus locations
@@ -407,8 +403,7 @@ We also tested the complete workflow using the submitted schedule and nine AI-ge
 
 The complex recurring schedule test was supposed to add a valid recurring class without creating scheduling conflicts.
 
-However, Gemini generated the following new class:
-
+**However, Gemini generated the following new class:**
 - **SCI 101-02:** Tuesday, Thursday, and Friday, 2:00 PM – 3:00 PM
 
 The original schedule already contained:
@@ -455,8 +450,7 @@ These mistakes could have a greater financial impact on students with limited bu
 
 Parkonomics supports student decisions rather than replacing them.
 
-We added several safeguards:
-
+**We added several safeguards:**
 - Structured output validation using Pydantic
 - Python-based schedule validation
 - Human review for missing, conflicting, or unclear information
@@ -497,10 +491,7 @@ A traditional spreadsheet would be easier to control and would not require an AI
 
 ### Current Limitations
 
-Parkonomics is a classroom prototype, not a complete parking service.
-
-Its current limitations include:
-
+**Its current limitations include:**
 - No real-time parking availability
 - No automatic parking price updates
 - Spring 2027 permit prices are estimates
@@ -516,8 +507,7 @@ Its current limitations include:
 
 ### Future Improvements
 
-If we continue developing Parkonomics, we would like to add:
-
+**If we continue developing Parkonomics, we would like to add:**
 - Automatic updates from official parking websites
 - Real-time parking availability
 - Walking distances and directions
@@ -527,8 +517,6 @@ If we continue developing Parkonomics, we would like to add:
 - More independent schedule accuracy tests
 - Automatic validation of AI-generated test inputs
 - A website or mobile-friendly interface
-
-We would also like to test the system using a larger variety of fictional schedules before making it available for real student use.
 
 ## Built With
 
@@ -569,9 +557,7 @@ We would also like to test the system using a larger variety of fictional schedu
 7. Compare the results and investigate any failures or API errors.
 8. Review the extracted meetings against the original schedule.
 
-Do not run the entire notebook before submitting a schedule through the input box.
-
-Never share your API key or paste it directly into the notebook.
+**WARNING:** Do not run the entire notebook before submitting a schedule through the input box.
 
 ## Repository Contents
 
