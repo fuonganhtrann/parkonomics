@@ -1,21 +1,29 @@
-# 🚗 Parkonomics
+# Parkonomics
 
 *Less time comparing parking. More time getting to class.*
 
 **AI for Social Good | BUS4 110A | Group 1**  
 San José State University | Fall 2026
 
-Parkonomics turns a MySJSU class schedule into a simple weekly parking plan. Students can paste their schedule into a text box and compare estimated parking costs without having to do the math themselves.
+Parkonomics turns a MySJSU class schedule into a simple weekly parking plan. Students can paste their schedule into a text box and compare estimated parking costs without doing the math themselves.
+
+_**Parkonomics is currently made for SJSU students only.**_
 
 ## Problem
 
 For SJSU commuter students, parking can be a regular financial burden. Students have to compare campus permits, hourly parking, city garages, and street parking to figure out which option fits their schedule and budget.
 
-Alex, a fictional SJSU student who works part-time, attends classes four days a week. Some days require more than six hours of parking, while others only require a short visit. Alex wants to know whether a semester permit or paying each day would cost less.
+Jane, a fictional SJSU student who works part-time, attends classes four days a week. Some days require more than six hours of parking, while others only require a short visit. Jane wants to know whether a semester permit or paying each day would cost less.
 
 The information already exists on parking websites, but comparing it takes time. A spreadsheet could calculate the same costs, but students would have to organize their schedules and enter the details manually. Parkonomics uses AI to read the schedule and explain the results, while Python handles the calculations.
 
-Our project supports **SDG 10: Reduced Inequalities** and **SDG 11: Sustainable Cities and Communities** by making parking information easier to access and helping students make more informed spending decisions. It does not measure actual campus-wide inequality.
+**United Nations Sustainable Development Goals:**
+**SDG 10: Reduced Inequalities**
+<img width="1536" height="1536" alt="image" src="https://github.com/user-attachments/assets/2ed5629b-9b6a-43ad-8056-3d57361758eb" />
+**SDG 11: Sustainable Cities and Communities**
+<img width="2048" height="2048" alt="image" src="https://github.com/user-attachments/assets/8a42e6b7-dcd4-412d-a9f9-a94344791f8e" />
+
+Our project supports these UNDP goals by making parking information easier to access and helping students make more informed spending decisions.
 
 ## AI Capability
 
