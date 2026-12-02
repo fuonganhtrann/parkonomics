@@ -5,9 +5,11 @@
 **AI for Social Good | BUS4 110A | Group 1**  
 San José State University | Fall 2026
 
-Parkonomics is an AI-powered parking planner that turns a student's MySJSU class schedule into a personalized weekly parking recommendation. It compares different parking options around SJSU to help students save money and make more informed commuting decisions.
+Parkonomics is an AI-powered parking planner that turns MySJSU class schedules into personalized weekly parking recommendations. It compares parking options to help SJSU students reduce commuting expenses.
 
 _**Parkonomics is optimized for SJSU students only.**_
+
+**Built with:** Python, Gemini API, Pydantic, ipywidgets, Google Colab, and GitHub.
 
 ## Problem
 
@@ -31,26 +33,19 @@ A traditional spreadsheet or parking calculator could accurately compare parking
 
 Our approach uses AI to understand different schedule formats and explain the results in simple language. Python handles the actual calculations.
 
-AI isn't necessary to calculate parking costs, but it makes the system easier to use.
-
 ### Sustainable Development Goals
 
 **Parkonomics supports two United Nations Sustainable Development Goals:**
 - **SDG 10: Reduced Inequalities:** Helping students with different financial circumstances access parking information and identify more affordable options.
 - **SDG 11: Sustainable Cities and Communities:** Helping students make better use of existing campus and city parking resources.
 
-Our project focuses on improving access to information and reducing unnecessary parking expenses.
-
 ## AI Capability
 
 ### Lab 2: Structured Data Extraction
 
-We borrowed the structured extraction approach from Lab 2, which originally converted city service complaints into organized data.
+Lab 2 extracts class information; Python validates the data and calculates parking costs; Lab 1 communicates the results in natural language.
 
-Instead of extracting information about city complaints, Parkonomics extracts individual class meetings from a student's schedule.
-
-Each meeting contains the following information:
-
+**Each meeting contains the following information:**
 | Field | Description |
 |---|---|
 | Course | Course name or number |
@@ -214,33 +209,10 @@ The system does not purchase permits, reserve parking spaces, or make decisions 
 
 ### System Overview
 
-**01. Student Input**  
-↓ Paste MySJSU class schedule
+Student Input → AI Schedule Extraction (Lab 2) → Python Validation → Daily Parking Hours → Parking Cost Comparison → AI Recommendation (Lab 1) → Student Review
 
-**02. AI Data Extraction (Lab 2)**  
-↓ Extract individual class meetings, days, times, and locations
-
-**03. Python Validation**  
-↓ Exclude online and waitlisted meetings  
-↓ Check missing information and scheduling conflicts  
-↓ Request human review if necessary
-
-**04. Parking Schedule**  
-↓ Combine in-person class meetings  
-↓ Calculate daily parking hours and walking buffers
-
-**05. Parking Cost Comparison**  
-↓ Compare eligible parking options  
-↓ Calculate semester costs and savings  
-↓ Select the most affordable strategy
-
-**06. AI Text Generation (Lab 1)**  
-↓ Generate a simple, personalized parking recommendation
-
-**07. Student Review**  
-✓ Review the parking schedule  
-✓ Confirm prices and restrictions  
-✓ Make the final parking decision
+If validation fails, the system requests human review
+before continuing.
 
 ### What Happens Through the API?
 
@@ -296,9 +268,7 @@ We compared the extracted class meetings and daily parking windows with the orig
 | ParkSJ monthly passes | $500 |
 | Pay as you go | $576 |
 
-The full semester permit was the least expensive option among the strategies evaluated with the demonstration settings.
-
-Although Tuesday's short visit could qualify for ParkSJ's free parking period at normal rates, the full semester permit was still cheaper when you consider the entire weekly schedule.
+Although Tuesday's short visit qualifies for ParkSJ's free parking period under normal rates, the full semester permit has the lowest estimated overall cost.
 
 These estimates exclude special-event prices and additional transaction fees.
 
@@ -318,22 +288,11 @@ These estimates exclude special-event prices and additional transaction fees.
 
 ## Edge Case Test
 
-We used AI to challenge our own system rather than assuming it would work correctly for every class schedule.
-
-We asked Gemini to suggest fictional schedules that might cause incorrect extraction, unnecessary human review, or an expensive parking recommendation.
-
 ### AI Critique
 
-Our prompt asked Gemini to review the parking tool, suggest three difficult schedules, provide the exact inputs, and explain the possible harm.
+Our prompt asked Gemini to provide three challenging schedules, explain potential failures, and identify possible harm. Gemini suggested unclear hybrid meeting times, waitlisted classes with multiple meeting patterns, and unclear campus locations.
 
-**Gemini identified several risks, including:**
-- Hybrid classes with invalid or unclear meeting times
-- Waitlisted classes with multiple meeting patterns
-- Hybrid classes with unclear campus locations
-
-These suggestions helped us consider situations we might not have considered ourselves.
-
-We decided to focus on whether the system could correctly separate enrolled in-person meetings from online and waitlisted meetings, while still identifying genuinely invalid schedules.
+Based on these suggestions, we focused on separating required in-person meetings from online and waitlisted meetings while detecting genuinely invalid schedules.
 
 ### Development Summary
 
@@ -350,6 +309,8 @@ We decided to focus on whether the system could correctly separate enrolled in-p
 | Gemini created incorrect test inputs | Added test input review | AI-generated tests also need validation |
 | API requests occasionally failed | Used retries and batched test generation | External services can affect reliability |
 | Recommendations were too lengthy | Simplified the final prompt | Useful outputs should be easy to understand |
+| Fixed test schedules limited testing flexibility | Generated test schedules based on student input | Testing should cover different input formats |
+| AI-generated tests introduced unintended conflicts | Added review requirements and improved test generation instructions | Test inputs must also be checked for accuracy |
 
 ### Independent Python Validation Tests
 
@@ -392,43 +353,30 @@ We also tested the complete workflow using the submitted schedule and nine AI-ge
 | Missing building | Generate parking plan | Pass | Pass |
 
 **Before the latest revision:** 9/10 passed, 1 failed, 0 unresolved API or parsing errors.
-
 **After the latest revision:** 9/10 passed, 1 failed, 0 unresolved API or parsing errors.
 
 ### Investigating the Remaining Failed Test
 
-The complex recurring schedule test was supposed to add a valid recurring class without creating scheduling conflicts.
+The complex recurring schedule test was supposed to contain a valid schedule. However, Gemini generated a class that conflicted with an existing Thursday meeting.
 
-**However, Gemini generated the following new class:**
-- **SCI 101-02:** Tuesday, Thursday, and Friday, 2:00 PM – 3:00 PM
+| Class | Thursday Meeting |
+|---|---|
+| SCI 101-02 | 2:00 PM – 3:00 PM |
+| COMM 100W-02 | 2:00 PM – 3:15 PM |
 
-The original schedule already contained:
+The test expected a parking recommendation, but Python correctly detected the overlap and returned `HUMAN_REVIEW`.
 
-- **COMM 100W-02:** Thursday, 2:00 PM – 3:15 PM
+We kept the failed result because the expected and actual outcomes did not match. However, the issue came from the generated test input, not Python's conflict detection.
 
-These classes overlap on Thursday.
-
-The test expected a parking recommendation, but Python correctly detected the conflict and returned `HUMAN_REVIEW`.
-
-We kept the reported failure because the expected result and actual result did not match. However, after investigating the input, we found that the failure came from the test generation process rather than incorrect conflict detection.
-
-This was an important finding because a failed test does not always mean the system itself is wrong. Sometimes the test input or expected result needs investigation.
-
-In future testing, we would correct the generated schedule before re-evaluating it, while preserving the original results.
+This taught us that AI-generated test inputs also need human review before they can be used to evaluate a system.
 
 ### Testing Reflection
 
-Throughout this project, we learned that improving an AI-enabled system involves more than writing better prompts.
+Our biggest takeaway was that improving an AI system requires more than writing better prompts. Some problems required us to redesign how we processed information.
 
-Some problems could be addressed through clearer instructions, while others required changing the system design.
+Moving schedule validation and calculations to Python gave us more control over the results. We also learned that successfully generating a recommendation does not necessarily mean every extracted detail is correct.
 
-Our biggest improvement was moving schedule validation and calculations into Python. This made the workflow easier to understand, test, and debug.
-
-We also learned that passing a status test does not necessarily mean every detail is correct. A system might successfully generate a recommendation while missing an important class.
-
-For this reason, we added a separate review of the extracted meetings and daily class windows.
-
-Our final demonstration correctly processed a complex schedule containing recurring, hybrid, online, and waitlisted classes. However, our limited test results do not establish that the system will work correctly for every possible student schedule.
+Our final demonstration processed a complex schedule correctly, but our limited tests cannot guarantee accuracy for every student schedule. Human review remains an important part of the system.
 
 ## Oversight and Tradeoff
 
@@ -444,22 +392,7 @@ These mistakes could have a greater financial impact on students with limited bu
 
 ### Human Oversight
 
-Parkonomics supports student decisions rather than replacing them.
-
-**We added several safeguards:**
-- Structured output validation using Pydantic
-- Python-based schedule validation
-- Human review for missing, conflicting, or unclear information
-- Local calculations for parking costs and savings
-- Instructions preventing Gemini from inventing prices
-- Manual review of AI-generated test schedules
-- Display of individual extracted meetings
-- Student review of the final recommendation
-- API key protection through Colab Secrets
-
-The student is responsible for confirming that their schedule was extracted correctly and that the recommended parking option is available and appropriate.
-
-The system does not automatically purchase a permit or direct a student to park in an unconfirmed location.
+The system uses structured data validation, Python-based calculations, and human review for unclear or conflicting schedules. Students can inspect extracted meetings before relying on the recommendation. Students make the final parking decision and are responsible for confirming current prices, restrictions, and availability.
 
 ### Data Privacy
 
@@ -485,75 +418,39 @@ We also review our notebook outputs and screenshots before publishing them to Gi
 
 A traditional spreadsheet would be easier to control and would not require an AI service. However, it would require students to manually enter and organize their information.
 
-### Current Limitations
+### Limitations and Future Improvements
 
-**Its current limitations include:**
-- No real-time parking availability
-- No automatic parking price updates
-- Spring 2027 permit prices are estimates
-- Additional transaction fees and special-event rates are not included
-- Actual walking distances between parking facilities and classrooms are not calculated
-- Students are assumed to remain parked between their first and last classes
-- Weekly schedules are assumed to repeat throughout the semester
-- Required weekend and off-campus meetings are outside the current system's scope
-- Irregular hybrid schedules may require additional clarification
-- Gemini may still omit or misinterpret individual meetings
-- AI-generated recommendations require human review
-- The free Gemini API may experience temporary errors or usage limits
-
-### Future Improvements
-
-**If we continue developing Parkonomics, we would like to add:**
-- Automatic updates from official parking websites
-- Real-time parking availability
-- Walking distances and directions
-- Support for screenshots and PDF class schedules
-- Better support for irregular and alternating weekly schedules
-- Recommendations based on walking distance, convenience, and accessibility
-- More independent schedule accuracy tests
-- Automatic validation of AI-generated test inputs
-- A website or mobile-friendly interface
-
-## Built With
-
-| Technology | Purpose |
+| Current Limitation | Future Improvement |
 |---|---|
-| Python | Validation, parking calculations, and cost comparisons |
-| Google Gemini API | Schedule extraction, text generation, and AI critique |
-| Pydantic | Structured data validation |
-| ipywidgets | Interactive schedule input |
-| Google Colab | Development and testing |
-| JSON | Structured data exchange |
-| GitHub | Project documentation and sharing |
+| No real-time parking availability | Integrate live parking availability |
+| Manually stored prices and estimated Spring 2027 rates | Automatically update official parking prices |
+| Special-event rates and transaction fees excluded | Include additional fees and pricing conditions |
+| Fixed walking buffers | Calculate actual walking distances |
+| Continuous parking between classes assumed | Support multiple parking sessions per day |
+| Weekly schedules assumed to repeat | Support alternating and irregular schedules |
+| Weekend and off-campus meetings unsupported | Expand supported locations and meeting days |
+| AI may misinterpret or omit class meetings | Add more independent accuracy checks |
+| AI-generated tests may contain errors | Automatically validate generated test inputs |
+| API errors and usage limits | Improve error handling and reduce API calls |
+| Text-only input | Support screenshots and PDF schedules |
+| Colab-based interface | Develop a student-friendly website |
 
 ## How to Run Parkonomics
 
-1. Download [Parkonomics_AI.ipynb](Parkonomics_AI.ipynb).
-2. Open the notebook in [Google Colab](https://colab.research.google.com/).
-3. Obtain a free Gemini API key through [Google AI Studio](https://aistudio.google.com/).
-4. Open Colab Secrets using the key icon in the sidebar.
-5. Add the API key under `GEMINI_API_KEY`.
-6. Enable notebook access for the secret.
-7. Run the Gemini setup cells in Section 1.
-8. Run the schedule input cell in Section 2.
-9. Paste a fictional or nonidentifying class schedule into the text box.
-10. Click **Submit Schedule**.
-11. Adjust the semester length, parking budget, and other settings if needed.
-12. Run Sections 3 through 7 to generate a parking recommendation.
-13. Review the extracted meetings and parking calculations before using the recommendation.
+1. Download [Parkonomics_AI.ipynb](Parkonomics_AI.ipynb) and open it in Google Colab.
+2. Obtain a Gemini API key from Google AI Studio and add it to Colab Secrets as `GEMINI_API_KEY`. Enable notebook access.
+3. Run Section 1 to connect to Gemini.
+4. Run Section 2, paste a nonidentifying class schedule, click Submit Schedule, and adjust the parking settings if needed.
+5. Run Sections 3–7 and review the extracted meetings and parking recommendation.
 
 ### Running the Tests
 
-1. Run the AI critique and test generation cells in Section 8.
-2. Review every generated schedule to confirm that it tests the intended situation.
-3. Correct any invalid generated test inputs before testing.
-4. Set `TEST_INPUTS_REVIEWED = True` after completing the review.
-5. Run the initial tests.
-6. Run Section 9 using the same test inputs and revised extraction instructions.
-7. Compare the results and investigate any failures or API errors.
-8. Review the extracted meetings against the original schedule.
+1. Generate test schedules in Section 8.
+2. Review and correct the generated inputs before setting `TEST_INPUTS_REVIEWED = True`.
+3. Run the initial tests and Section 9 using the same inputs.
+4. Compare results, investigate failures, and verify the extracted class times.
 
-**WARNING:** Do not run the entire notebook before submitting a schedule through the input box.
+**Note:** Submit a schedule before running the recommendation cells. Never include your API key directly in the notebook.
 
 ## Repository Contents
 
@@ -585,13 +482,9 @@ Parking prices and policies were recorded on November 30, 2026.
 
 ### AI Assistance
 
-ChatGPT was used to help us brainstorm the project, adapt code from Labs 1 and 2, develop parking calculations, design the input interface, improve prompts, investigate errors, and prepare documentation.
+We used ChatGPT to brainstorm ideas, adapt code from Labs 1 and 2, develop parking calculations, design the input interface, refine prompts, debug errors, and document. Gemini is used within the prototype for schedule extraction, recommendation generation, and edge-case testing.
 
-Google Gemini is used within the prototype to extract class meetings, generate parking recommendations, suggest edge cases, and create test schedules.
-
-We reviewed the generated code and outputs, tested Python's validation logic, compared extracted schedules with the original inputs, and checked the calculated parking recommendations.
-
-Throughout the project, we made decisions about which tasks should be handled by AI and which should be handled through traditional programming.
+We reviewed the generated code, independently tested Python's validation logic, and compared AI-generated results with the original schedules and calculated parking costs.
 
 ## Our Team
 
@@ -602,5 +495,3 @@ Throughout the project, we made decisions about which tasks should be handled by
 - Elvis Plecq
 - Faith Wong
 - Satvik Banakar
-
----
