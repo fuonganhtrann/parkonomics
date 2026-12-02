@@ -305,20 +305,16 @@ These estimates exclude special-event prices and additional transaction fees.
 ### Screenshots
 
 **Student input interface**
-
-[Insert screenshot of the schedule text box and Submit Schedule button]
+<img width="1512" height="982" alt="Screenshot 2026-12-01 at 4 00 19 PM" src="https://github.com/user-attachments/assets/0db31e26-788d-4a70-a004-9f187a8e6e6b" />
 
 **Structured schedule extraction**
-
-[Insert screenshot of the extracted individual meetings]
+<img width="1512" height="982" alt="Screenshot 2026-12-01 at 4 07 56 PM" src="https://github.com/user-attachments/assets/2556e908-83c6-4ada-ac6d-a41aec8406bc" />
 
 **Parking recommendation**
-
-[Insert screenshot of the final recommendation showing the $228 cost and $348 savings]
+<img width="1512" height="982" alt="Screenshot 2026-12-01 at 4 09 20 PM" src="https://github.com/user-attachments/assets/6c9e33ca-759e-48ea-b64d-11bf429807aa" />
 
 **Testing results**
-
-[Insert screenshot of the final testing summary]
+<img width="1512" height="982" alt="Screenshot 2026-12-01 at 4 10 33 PM" src="https://github.com/user-attachments/assets/f1909dd9-7529-43d1-b6bf-11b9a759fbbf" />
 
 ## Edge Case Test
 
